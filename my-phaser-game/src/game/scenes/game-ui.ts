@@ -17,8 +17,7 @@ export class GameUi extends Scene {
 		});
 	}
 
-	updateScore(parent, value) {
-		console.log("updateScore executed", parent, value);
+	updateScore(_parent: any, value: number) {
 		this.scoreText.text = `Score: ${value}`;
 	}
 }
