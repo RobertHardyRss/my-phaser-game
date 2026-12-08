@@ -1,10 +1,11 @@
 import { Scene } from "phaser";
+import { levels } from "../utils/constants";
 
 export class GameUi extends Scene {
 	scoreText: Phaser.GameObjects.Text;
 
 	constructor() {
-		super("GameUi");
+		super(levels.gameUi);
 	}
 
 	create() {

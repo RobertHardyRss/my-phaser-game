@@ -1,4 +1,5 @@
 import { Scene, Math } from "phaser";
+import { levels } from "../utils/constants";
 
 export class MainGame extends Scene {
 	player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
@@ -13,26 +14,7 @@ export class MainGame extends Scene {
 	cursors: any;
 
 	constructor() {
-		super("MainGame");
-
-		console.log("MainGame constuctor");
-	}
-
-	init() {
-		this.registry.set("score", 0);
-	}
-
-	// provided by phaser, preloads assets like images
-	preload() {
-		this.load.image("sky", "assets/sky.png");
-		this.load.image("ground", "assets/platform.png");
-		this.load.image("star", "assets/star.png");
-		this.load.spritesheet("dude", "assets/dude.png", {
-			frameWidth: 32,
-			frameHeight: 48,
-		});
-
-		this.load.atlas("blocks", "assets/blocks.png", "assets/blocks.json");
+		super(levels.level01);
 	}
 
 	create() {
@@ -88,7 +70,7 @@ export class MainGame extends Scene {
 
 	update(_time: number, _delta: number): void {
 		if (this.isGameOver) {
-			this.scene.start("GameOver");
+			this.scene.start(levels.gameOver);
 		}
 
 		this.updatePlayer();
@@ -139,37 +121,6 @@ export class MainGame extends Scene {
 		this.player = this.physics.add.sprite(400, 400, "dude");
 		this.player.setBounce(0.2);
 		this.player.setCollideWorldBounds(true);
-
-		// define player animations
-		this.anims.create({
-			key: "left",
-			frames: this.anims.generateFrameNumbers("dude", {
-				start: 0,
-				end: 3,
-			}),
-			repeat: -1,
-			frameRate: 10,
-		});
-
-		this.anims.create({
-			key: "stop",
-			frames: this.anims.generateFrameNumbers("dude", {
-				start: 4,
-				end: 4,
-			}),
-			repeat: -1,
-			frameRate: 10,
-		});
-
-		this.anims.create({
-			key: "right",
-			frames: this.anims.generateFrameNumbers("dude", {
-				start: 5,
-				end: 8,
-			}),
-			repeat: -1,
-			frameRate: 10,
-		});
 
 		this.cursors = this.input.keyboard?.createCursorKeys();
 	}
