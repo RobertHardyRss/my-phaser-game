@@ -3,4 +3,5 @@ export const levels = {
 	gameOver: "GameOver",
 	gameUi: "GameUi",
 	level01: "Level-01",
+	level02: "Level-02",
 };

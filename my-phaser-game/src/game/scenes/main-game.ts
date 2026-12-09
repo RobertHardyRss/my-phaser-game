@@ -1,8 +1,9 @@
 import { Scene, Math } from "phaser";
 import { levels } from "../utils/constants";
+import { Player } from "../entities/player";
 
 export class MainGame extends Scene {
-	player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
+	player: any; //Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
 	platforms: any;
 	stars: any;
 	saws: any;
@@ -40,9 +41,9 @@ export class MainGame extends Scene {
 		}
 
 		this.saws = this.physics.add.group();
-		this.spawnSaw();
+		// this.spawnSaw();
 
-		this.createPlayer();
+		this.player = new Player(this, 400, 400);
 
 		this.physics.add.collider(this.player, this.platforms);
 		this.physics.add.collider(this.stars, this.platforms);
@@ -73,31 +74,16 @@ export class MainGame extends Scene {
 			this.scene.start(levels.gameOver);
 		}
 
-		this.updatePlayer();
-	}
-
-	private updatePlayer() {
-		const { left, right, up } = this.cursors;
-
-		if (left.isDown) {
-			this.player.setVelocityX(-160);
-			this.player.anims.play("left", true);
-		} else if (right.isDown) {
-			this.player.setVelocityX(160);
-			this.player.anims.play("right", true);
-		} else {
-			this.player.setVelocityX(0);
-			this.player.anims.play("stop", true);
-		}
-
-		if (up.isDown && this.player.body.touching.down) {
-			this.player.setVelocityY(-330);
-		}
 	}
 
 	collectStar(_player: any, star: any) {
 		this.registry.inc("score", 1);
 		star.destroy();
+
+		let stars = this.stars.getChildren();
+		if (stars.length === 0) {
+			this.scene.start(levels.level02);
+		}
 	}
 
 	playerHit(_player: any, _enemy: any) {
@@ -115,13 +101,5 @@ export class MainGame extends Scene {
 			.setBounce(1);
 
 		saw.body.setAllowGravity(true);
-	}
-
-	createPlayer() {
-		this.player = this.physics.add.sprite(400, 400, "dude");
-		this.player.setBounce(0.2);
-		this.player.setCollideWorldBounds(true);
-
-		this.cursors = this.input.keyboard?.createCursorKeys();
 	}
 }
