@@ -1,21 +1,12 @@
-import { Scene, Math } from "phaser";
+import { Math } from "phaser";
 import { levels } from "../utils/constants";
 import { Player } from "../entities/player";
+import { BaseLevel } from "./base-level";
 
-export class MainGame extends Scene {
-	player: any; //Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
-	platforms: any;
-	stars: any;
-	saws: any;
-	saw: any;
-
-	isGameOver: boolean = false;
-
-	// this is for input from the keyboard
-	cursors: any;
-
+export class MainGame extends BaseLevel {
 	constructor() {
 		super(levels.level01);
+		this.nextLevel = levels.level02;
 	}
 
 	create() {
@@ -40,31 +31,11 @@ export class MainGame extends Scene {
 			star.setBounceY(Math.FloatBetween(0.4, 0.8));
 		}
 
-		this.saws = this.physics.add.group();
-		// this.spawnSaw();
+		this.enemies = this.physics.add.group();
+		this.spawnSpike(400, 375);
+		this.player = new Player(this, 400, 500);
 
-		this.player = new Player(this, 400, 400);
-
-		this.physics.add.collider(this.player, this.platforms);
-		this.physics.add.collider(this.stars, this.platforms);
-		this.physics.add.collider(this.saws, this.platforms);
-		//this.physics.add.collider(this.player, this.stars);
-
-		this.physics.add.overlap(
-			this.player,
-			this.stars,
-			this.collectStar,
-			undefined,
-			this,
-		);
-
-		this.physics.add.overlap(
-			this.player,
-			this.saws,
-			this.playerHit,
-			undefined,
-			this,
-		);
+		this.setupColliders();
 
 		this.scene.launch("GameUi");
 	}
@@ -73,33 +44,5 @@ export class MainGame extends Scene {
 		if (this.isGameOver) {
 			this.scene.start(levels.gameOver);
 		}
-
-	}
-
-	collectStar(_player: any, star: any) {
-		this.registry.inc("score", 1);
-		star.destroy();
-
-		let stars = this.stars.getChildren();
-		if (stars.length === 0) {
-			this.scene.start(levels.level02);
-		}
-	}
-
-	playerHit(_player: any, _enemy: any) {
-		console.log("Player hit!");
-		this.isGameOver = true;
-	}
-
-	spawnSaw(): void {
-		const saw = this.saws.create(400, 200, "blocks", "saw");
-		saw
-			.setScale(0.25)
-			.setCollideWorldBounds(true)
-			.setVelocityX(Math.Between(-300, 300))
-			.setVelocityY(Math.Between(-300, 300))
-			.setBounce(1);
-
-		saw.body.setAllowGravity(true);
 	}
 }
