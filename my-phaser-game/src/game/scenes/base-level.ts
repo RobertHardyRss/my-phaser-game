@@ -31,13 +31,10 @@ export class BaseLevel extends Scene {
 		this.stars = this.physics.add.group({
 			key: "star",
 			repeat: 10,
+			setXY: { x: 50, y: 20, stepX: gameSettings.width / 10 },
 		});
 
 		for (const star of this.stars.getChildren()) {
-			star.setPosition(
-				Math.Between(10, gameSettings.width - 10),
-				Math.Between(10, gameSettings.height - 50),
-			);
 			star.setBounceY(Math.FloatBetween(0.5, 0.8));
 		}
 
@@ -108,7 +105,7 @@ export class BaseLevel extends Scene {
 			.setScale(0.25)
 			.setCollideWorldBounds(true)
 			.setVelocityX(0)
-			.setVelocityY(Math.Between(100, 300))
+			.setVelocityY(200)
 			.setBounce(1);
 
 		saw.body.setAllowGravity(false);
@@ -119,10 +116,19 @@ export class BaseLevel extends Scene {
 		saw
 			.setScale(0.25)
 			.setCollideWorldBounds(true)
-			.setVelocityX(Math.Between(100, 300))
+			.setVelocityX(200)
 			.setVelocityY(0)
 			.setBounce(1);
 
 		saw.body.setAllowGravity(false);
+	}
+
+	randomizeStarPositions() {
+		for (const star of this.stars.getChildren()) {
+			star.setPosition(
+				Math.Between(10, gameSettings.width - 10),
+				Math.Between(10, gameSettings.height - 50),
+			);
+		}
 	}
 }

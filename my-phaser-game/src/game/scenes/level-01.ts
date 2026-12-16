@@ -1,7 +1,7 @@
 import { gameSettings, levels } from "../utils/constants";
 import { BaseLevel } from "./base-level";
 
-export class MainGame extends BaseLevel {
+export class Level01 extends BaseLevel {
 	constructor() {
 		super(levels.level01);
 		this.nextLevel = levels.level02;
@@ -12,8 +12,10 @@ export class MainGame extends BaseLevel {
 		this.playerSpawn.y = gameSettings.height - 60;
 
 		this.setupDefaults();
+		this.randomizeStarPositions();
 
-		this.platforms.create(gameSettings.midX, 150, "ground")
+		this.platforms
+			.create(gameSettings.midX, 150, "ground")
 			.setScale(0.5, 1)
 			.refreshBody();
 
@@ -24,7 +26,7 @@ export class MainGame extends BaseLevel {
 		this.platforms.create(gameSettings.width - 200, 450, "ground");
 
 		this.platforms.create(gameSettings.midX, 600, "ground");
-		
+
 		this.spawnBouncer(600, gameSettings.midY);
 		this.spawnBouncer(380, gameSettings.midY - 100);
 		this.spawnSlider(gameSettings.midX, 280);

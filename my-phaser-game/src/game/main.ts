@@ -1,4 +1,4 @@
-import { MainGame } from "./scenes/main-game";
+import { Level01 } from "./scenes/level-01";
 import { GameOver } from "./scenes/game-over";
 import { AUTO, Game, Scale, Types } from "phaser";
 import { GameUi } from "./scenes/game-ui";
@@ -25,7 +25,7 @@ const config: Types.Core.GameConfig = {
 			debug: false,
 		},
 	},
-	scene: [PreLoader, MainGame, Level02, GameUi, GameOver],
+	scene: [PreLoader, Level01, Level02, GameUi, GameOver],
 };
 
 const StartGame = (parent: string) => {
