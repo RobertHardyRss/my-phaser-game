@@ -14,6 +14,8 @@ export class Player extends Physics.Arcade.Sprite {
 
 		this.setBounce(0.2);
 		this.setCollideWorldBounds(true);
+		this.body?.setSize(20, 35);
+		this.body?.setOffset(5, 13);
 
 		// hooks into our scenes update
 		scene.events.on(Scenes.Events.UPDATE, this.updatePlayer, this);

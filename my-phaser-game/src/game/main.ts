@@ -4,13 +4,14 @@ import { AUTO, Game, Scale, Types } from "phaser";
 import { GameUi } from "./scenes/game-ui";
 import { PreLoader } from "./scenes/pre-loader";
 import { Level02 } from "./scenes/level-02";
+import { gameSettings } from "./utils/constants";
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
 const config: Types.Core.GameConfig = {
 	type: AUTO, // most performant engine
-	width: 800,
-	height: 600,
+	width: gameSettings.width,
+	height: gameSettings.height,
 	parent: "game-container",
 	backgroundColor: "#028af8",
 	scale: {
@@ -21,7 +22,7 @@ const config: Types.Core.GameConfig = {
 		default: "arcade",
 		arcade: {
 			gravity: { x: 0, y: 300 },
-			debug: true,
+			debug: false,
 		},
 	},
 	scene: [PreLoader, MainGame, Level02, GameUi, GameOver],
